@@ -1,0 +1,29 @@
+# Large dataset files
+dataset/
+processed_data/
+
+# Model weights
+runs/
+yolov8n.pt
+*.pt
+*.onnx
+
+# Uploads
+uploads/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

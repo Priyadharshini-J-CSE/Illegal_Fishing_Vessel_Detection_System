@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Illegal Fishing & Vessel Detection System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anta&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="header-top">
+                    <div class="user-info">
+                        <span id="userName">Welcome, User</span>
+                        <button class="logout-btn" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+                <i class="fas fa-ship header-icon"></i>
+                <h1>Illegal Fishing & Vessel Detection</h1>
+                <p>AI-Powered Maritime Surveillance System</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section">
+                <div class="upload-card">
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <h3>Upload Maritime Image</h3>
+                        <p>Drag and drop an image or click to browse</p>
+                        <input type="file" id="imageInput" accept="image/*" hidden>
+                        <button class="upload-btn" onclick="document.getElementById('imageInput').click()">
+                            <i class="fas fa-plus"></i> Choose Image
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-section" id="previewSection" style="display: none;">
+                <div class="preview-card">
+                    <h3><i class="fas fa-eye"></i> Image Preview</h3>
+                    <div class="image-container">
+                        <img id="previewImage" alt="Preview">
+                        <div class="image-info">
+                            <span id="imageInfo"></span>
+                        </div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="detectBtn">
+                            <i class="fas fa-search"></i> Detect Vessels
+                        </button>
+                        <button class="btn btn-secondary" id="clearBtn">
+                            <i class="fas fa-trash"></i> Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-card">
+                    <div class="loading-spinner"></div>
+                    <h3>Analyzing Image...</h3>
+                    <p>AI is detecting vessels and analyzing maritime activity</p>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-card">
+                    <h3><i class="fas fa-chart-bar"></i> Detection Results</h3>
+                    <div class="results-grid">
+                        <div class="result-image">
+                            <img id="resultImage" alt="Detection Results">
+                        </div>
+                        <div class="result-stats">
+                            <div class="stat-card">
+                                <i class="fas fa-ship stat-icon"></i>
+                                <div class="stat-info">
+                                    <h4 id="vesselCount">0</h4>
+                                    <p>Vessels Detected</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-percentage stat-icon"></i>
+                                <div class="stat-info">
+                                    <h4 id="confidence">0%</h4>
+                                    <p>Avg Confidence</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <i class="fas fa-exclamation-triangle stat-icon"></i>
+                                <div class="stat-info">
+                                    <h4 id="riskLevel">Low</h4>
+                                    <p>Risk Level</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="detection-details" id="detectionDetails">
+                        <!-- Detection details will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Maritime AI Surveillance System. Powered by YOLOv8</p>
+        </footer>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Check authentication on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                window.location.href = '/login.html';
+                return;
+            }
+            
+            // Display user name
+            const userName = localStorage.getItem('userName');
+            if (userName) {
+                document.getElementById('userName').textContent = `Welcome, ${userName}`;
+            }
+        });
+        
+        function logout() {
+            const auth = new AuthSystem();
+            auth.logout();
+        }
+    </script>
+</body>
+</html>

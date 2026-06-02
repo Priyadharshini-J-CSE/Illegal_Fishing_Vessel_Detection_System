@@ -1,0 +1,5 @@
+names:
+- ship
+nc: 1
+train: dataset/v8/train/images
+val: dataset/v8/valid/images
